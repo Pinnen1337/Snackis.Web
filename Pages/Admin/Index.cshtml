@@ -1,0 +1,26 @@
+﻿@page
+@model Snackis.Web.Pages.Admin.IndexModel
+<div class="container my-4">
+    <h1 class="mb-3">Admin</h1>
+
+    <form method="post" asp-page-handler="SaveTitle" class="mb-4">
+        <div class="input-group">
+            <input asp-for="ForumTitle" class="form-control" placeholder="Forumnamn" />
+            <button class="btn btn-success">Spara titel</button>
+        </div>
+    </form>
+
+    <form method="post" asp-page-handler="AddTopic" class="mb-4">
+        <div class="input-group">
+            <input asp-for="NewTopicName" class="form-control" placeholder="Nytt ämne, t.ex. Fiskesnack" />
+            <button class="btn btn-primary">Lägg till ämne</button>
+        </div>
+    </form>
+
+    <ul class="list-group">
+        @foreach (var t in Model.Topics)
+        {
+            <li class="list-group-item">@t.Name</li>
+        }
+    </ul>
+</div>

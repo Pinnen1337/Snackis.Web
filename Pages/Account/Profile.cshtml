@@ -1,0 +1,21 @@
+﻿@page
+@model Snackis.Web.Pages.Account.Manage.ProfileModel
+@{
+    ViewData["Title"] = "Profil";
+}
+<div class="container my-4">
+    <h2>Profil</h2>
+
+    @if (Model.CurrentImage != null)
+    {
+        <img src="@Model.CurrentImage" class="rounded-circle mb-3" style="width:100px;height:100px;object-fit:cover;" />
+    }
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="Upload" class="form-label">Ladda upp profilbild</label>
+            <input asp-for="Upload" type="file" class="form-control" />
+        </div>
+        <button class="btn btn-primary">Spara</button>
+    </form>
+</div>

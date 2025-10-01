@@ -1,0 +1,30 @@
+﻿@page
+@model Snackis.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = Model.ForumTitle;
+}
+<div class="container my-4">
+    <h1 class="display-6 mb-3">@Model.ForumTitle</h1>
+
+    <div class="row">
+        @foreach (var t in Model.Topics)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@t.Name</h5>
+                        <a class="btn btn-sm btn-primary" asp-page="/Topics/Details" asp-route-id="@t.Id">Gå till tråd</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        // Visas endast för admin
+        <a class="btn btn-outline-dark" asp-page="/Admin/Index">Admin</a>
+        <a class="btn btn-outline-danger" asp-page="/Admin/Reports">Granska anmälningar</a>
+    }
+</div>
+

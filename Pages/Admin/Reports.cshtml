@@ -1,0 +1,29 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@model Snackis.Web.Pages.Admin.ReportsModel
+@attribute [Authorize(Roles = "Admin")]
+
+<div class="container my-4">
+    <h2>Anmälningar</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Reporter</th>
+                <th>Inlägg</th>
+                <th>Anledning</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Reports)
+            {
+                <tr>
+                    <td>@r.CreatedAt.ToLocalTime()</td>
+                    <td>@(r.Reporter?.DisplayName ?? r.Reporter?.Email)</td>
+                    <td>@r.Post?.Content</td>
+                    <td>@r.Reason</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

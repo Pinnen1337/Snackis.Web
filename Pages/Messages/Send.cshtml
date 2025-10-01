@@ -1,0 +1,17 @@
+﻿@page
+@model Snackis.Web.Pages.Messages.SendModel
+<div class="container my-4">
+    <h2>Skicka meddelande</h2>
+    <form method="post">
+        <input type="hidden" asp-for="ReceiverId" />
+        <div class="mb-3">
+            <label class="form-label">Till</label>
+            <input class="form-control" value="@Model.ReceiverDisplayName" disabled />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Meddelande</label>
+            <textarea asp-for="Content" class="form-control"></textarea>
+        </div>
+        <button class="btn btn-primary">Skicka</button>
+    </form>
+</div>

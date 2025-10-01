@@ -1,0 +1,15 @@
+﻿@page "{postId:int}"
+@model Snackis.Web.Pages.Reports.CreateModel
+<div class="container my-4">
+    <h2>Anmäl inlägg</h2>
+    <p><strong>Inlägg:</strong> @Model.PostContent</p>
+
+    <form method="post">
+        <input type="hidden" asp-for="PostId" />
+        <div class="mb-3">
+            <label class="form-label">Anledning</label>
+            <textarea asp-for="Reason" class="form-control"></textarea>
+        </div>
+        <button class="btn btn-danger">Skicka anmälan</button>
+    </form>
+</div>

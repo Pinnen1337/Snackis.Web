@@ -1,0 +1,111 @@
+﻿@page "{id:int}"
+@using System.Security.Claims
+@model Snackis.Web.Pages.Topics.DetailsModel
+@{
+    ViewData["Title"] = Model.Topic?.Name ?? "Tråd";
+}
+<div class="container my-4">
+    <h2 class="mb-3">@Model.Topic?.Name</h2>
+
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <form method="post" asp-page-handler="Add" class="mb-4">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-2">
+                <textarea asp-for="NewPostContent" class="form-control" placeholder="Skriv ett inlägg..."></textarea>
+            </div>
+            <button class="btn btn-primary">Publicera inlägg</button>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-info">Logga in för att posta/kommentera.</div>
+    }
+
+    <ul class="list-group">
+        @foreach (var p in Model.Thread)
+        {
+            <li class="list-group-item post-item">
+                <div>
+                    <img class="avatar"
+                         src="@( !string.IsNullOrEmpty(p.Author?.ProfileImagePath)
+                                                                    ? p.Author.ProfileImagePath
+                                                                    : Url.Content("~/img/default-avatar.png") )"
+                     alt="Avatar" />
+            </div>
+
+                <div class="flex-grow-1">
+                    <div class="mb-1">
+                        <strong>@(p.Author?.DisplayName ?? p.Author?.Email ?? "Okänd")</strong>
+                        <span class="text-muted"> — @p.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</span>
+
+                    >
+
+                        @if (User.Identity?.IsAuthenticated == true
+                        && !string.IsNullOrEmpty(p.AuthorId) 
+                                        && User.FindFirstValue(ClaimTypes.NameIdentifier) != p.AuthorId)
+                        {
+                            <a class="btn btn-sm btn-outline-secondary ms-3"
+                            asp-page="/Messages/Send"
+                               asp-route-receiverId="@p.AuthorId"
+                            title="Skicka privat meddelande">Skicka PM</a>
+
+                            <a class="btn btn-sm btn-outline-danger ms-2"
+                               asp-page="/Reports/Create"
+                               asp-route-postId="@p.Id">
+                                Anmäl
+                            </a>
+                        }
+                    </div>
+
+                    <div class="mb-2">@p.Content</div>
+
+                    <div class="ms-3">
+                    @foreach (var c in p.Comments.OrderBy(c => c.CreatedAt))
+                        {
+                            <div class="d-flex mb-2 align-items-start">
+                                <div class="me-2">
+                                    <img class="avatar-sm"
+                                         src="@( !string.IsNullOrEmpty(c.Author?.ProfileImagePath)
+                                                                                                            ? c.Author.ProfileImagePath
+                                                                                                            : Url.Content("~/img/default-avatar.png") )"
+                                 alt="Avatar" />
+                        </div>
+                        <div>
+                            <div class="small text-muted">
+                                @(c.Author?.DisplayName ?? c.Author?.Email ?? "Okänd") • @c.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+                            </div>
+                            @if (User.Identity?.IsAuthenticated == true
+                                                        && !string.IsNullOrEmpty(c.AuthorId)
+                                                        && User.FindFirstValue(ClaimTypes.NameIdentifier) != c.AuthorId)
+                                    {
+                                        <a class="btn btn-sm btn-outline-secondary ms-3"
+                                           asp-page="/Messages/Send"
+                                           asp-route-receiverId="@c.AuthorId"
+                                           title="Skicka privat meddelande">Skicka PM</a>
+                                    }
+                                    
+
+                            <div>@c.Content</div>
+                        </div>
+                    </div>
+                                        }
+                    </div>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <form method="post" asp-page-handler="Comment" class="mt-2">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" name="CommentForPostId" value="@p.Id" />
+                            <div class="input-group">
+                                <input name="NewCommentContent" class="form-control" placeholder="Kommentera..." />
+                                <button class="btn btn-outline-primary">Svara</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </li>
+        }
+    </ul>
+
+</div>
